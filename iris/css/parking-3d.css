@@ -1,0 +1,648 @@
+/* IRIS / Sightline 3D parking visualization and fallback
+   Extracted from Sightline_Product_Demo-4.html. Keep selectors stable for the local demo. */
+var(--bg-elevated);
+}
+
+.deck-viewport.tesla-visual {
+  min-height: 600px;
+  color: #f7fbff;
+  border-color: rgba(85, 214, 255, 0.18);
+  background:
+    radial-gradient(circle at 50% 76%, rgba(85, 214, 255, 0.22), transparent 27%),
+    radial-gradient(circle at 74% 18%, rgba(181, 126, 255, 0.16), transparent 28%),
+    radial-gradient(circle at 16% 14%, rgba(85, 214, 255, 0.08), transparent 24%),
+    linear-gradient(180deg, #0a111b 0%, #04080e 58%, #010204 100%);
+  box-shadow: 0 38px 110px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.07), inset 0 0 80px rgba(85, 214, 255, 0.045);
+}
+
+body[data-theme="light"] .deck-viewport.tesla-visual {
+  background:
+    radial-gradient(circle at 50% 82%, rgba(85, 214, 255, 0.18), transparent 31%),
+    radial-gradient(circle at 74% 22%, rgba(181, 126, 255, 0.10), transparent 30%),
+    linear-gradient(180deg, #101722 0%, #070a0f 58%, #020304 100%);
+}
+
+.deck-viewport::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 11%, transparent) 1px, transparent 1px),
+    linear-gradient(0deg, color-mix(in srgb, var(--accent) 8%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+  opacity: 0.12;
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 76%, transparent 100%);
+}
+
+.tesla-visual .map-callouts {
+  display: none;
+}
+
+.deck-viewport::before {
+  content: "";
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  bottom: 14%;
+  height: 16%;
+  border-radius: 999px;
+  background: radial-gradient(ellipse at center, rgba(181, 126, 255, 0.16), transparent 72%);
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+#deckCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.deck-fallback {
+  position: absolute;
+  inset: 0;
+  min-height: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  padding: 78px 26px 146px;
+  z-index: 2;
+}
+
+.deck-fallback-notice {
+  position: absolute;
+  left: 18px;
+  top: 86px;
+  z-index: 11;
+  max-width: 280px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  color: rgba(247, 251, 255, 0.82);
+  background: rgba(5, 8, 12, 0.68);
+  border: 1px solid rgba(85, 214, 255, 0.18);
+  backdrop-filter: blur(18px);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.css-deck-model {
+  position: relative;
+  width: min(780px, 92%);
+  height: 430px;
+  transform: perspective(1120px) rotateX(var(--deck-rx, 61deg)) rotateZ(var(--deck-rz, -29deg)) translate(var(--deck-pan, 0), 24px) scale(var(--deck-zoom, 1));
+  transform-style: preserve-3d;
+  transition: transform 0.45s ease;
+}
+
+.css-deck-model::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  width: 620px;
+  height: 260px;
+  transform: translate(-50%, -50%) translateZ(-18px);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(85, 214, 255, 0.18), rgba(0, 0, 0, 0.18) 52%, transparent 72%);
+  filter: blur(24px);
+}
+
+.css-deck-floor {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 560px;
+  height: 290px;
+  transform: translate(-50%, -50%) translate3d(calc(var(--offset, 0) * -16px), calc(var(--offset, 0) * -10px), calc(var(--offset, 0) * 28px));
+  transform-style: preserve-3d;
+  border: 1px solid rgba(85, 214, 255, 0.16);
+  border-radius: 4px;
+  background:
+    linear-gradient(90deg, transparent 49%, rgba(85, 214, 255, 0.18) 49%, rgba(85, 214, 255, 0.18) 51%, transparent 51%),
+    linear-gradient(0deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(135deg, rgba(28, 40, 52, 0.92), rgba(12, 17, 25, 0.95));
+  background-size: auto, 52px 52px, 52px 52px, auto;
+  box-shadow: 18px 18px 0 rgba(0, 0, 0, 0.28), 0 20px 50px rgba(0, 0, 0, 0.34);
+  opacity: 0.22;
+  filter: saturate(0.62);
+}
+
+.css-deck-floor.active {
+  background:
+    linear-gradient(90deg, transparent 49%, rgba(85, 214, 255, 0.34) 49%, rgba(85, 214, 255, 0.34) 51%, transparent 51%),
+    linear-gradient(0deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(135deg, rgba(28, 45, 58, 0.98), rgba(9, 14, 21, 0.98));
+  border-color: rgba(85, 214, 255, 0.62);
+  box-shadow: 24px 24px 0 rgba(0, 0, 0, 0.22), 0 0 70px rgba(85, 214, 255, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  opacity: 1;
+  filter: none;
+  transform: translate(-50%, -50%) translate3d(calc(var(--offset, 0) * -16px), calc(var(--offset, 0) * -10px), calc((var(--offset, 0) * 30px) + 48px)) scale(1.045);
+}
+
+.css-deck-floor.destination-level:not(.active) {
+  opacity: 0.58;
+  border-color: rgba(85, 214, 255, 0.38);
+  filter: saturate(0.92);
+}
+
+.css-scene-markers {
+  position: absolute;
+  inset: 52px 26px 112px;
+  z-index: 8;
+  pointer-events: none;
+}
+
+.css-floor-name {
+  position: absolute;
+  left: 14px;
+  top: 12px;
+  color: rgba(247, 251, 255, 0.92);
+  font-size: 13px;
+  font-weight: 800;
+  transform: translateZ(34px);
+  text-shadow: 0 0 18px rgba(85, 214, 255, 0.48);
+}
+
+.css-spot-grid {
+  position: absolute;
+  inset: 46px 54px 42px 44px;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 10px 8px;
+  transform: translateZ(30px);
+}
+
+.css-spot {
+  appearance: none;
+  cursor: pointer;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--vision-open) 86%, transparent);
+  border: 1px solid rgba(85, 214, 255, 0.14);
+  min-height: 20px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 8px 16px rgba(0, 0, 0, 0.24);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.css-spot:hover,
+.css-spot:focus-visible,
+.css-spot.selected {
+  outline: none;
+  transform: translateZ(8px);
+  box-shadow: 0 0 0 3px rgba(85, 214, 255, 0.24), 0 0 28px rgba(85, 214, 255, 0.36);
+}
+
+.css-zone-band {
+  position: absolute;
+  right: 82px;
+  top: 44px;
+  min-width: 112px;
+  padding: 6px 9px;
+  border-radius: 999px;
+  color: #f7fbff;
+  background: color-mix(in srgb, var(--accent) 24%, var(--bg) 76%);
+  border: 1px solid color-mix(in srgb, var(--accent) 48%, transparent);
+  transform: translateZ(46px);
+  font-size: 11px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.css-spot.taken {
+  background: var(--vision-occupied);
+  border-color: rgba(255, 255, 255, 0.035);
+}
+
+.css-spot.reserved {
+  background: var(--vision-reserved);
+}
+
+.css-spot.staff {
+  background: color-mix(in srgb, var(--accent) 62%, var(--vision-occupied) 38%);
+}
+
+.css-spot.visitor {
+  background: color-mix(in srgb, var(--iris-amber) 65%, var(--vision-open) 35%);
+}
+
+.css-spot.ev,
+.css-spot.ada {
+  background: color-mix(in srgb, var(--vision-blue) 70%, var(--vision-open) 30%);
+}
+
+.css-spot.target {
+  background: var(--vision-blue);
+  border-color: var(--vision-blue);
+  box-shadow: 0 0 0 7px rgba(85, 214, 255, 0.22), 0 0 52px rgba(85, 214, 255, 0.78);
+  animation: targetSpotPulse 1.7s ease-in-out infinite;
+}
+
+.css-ramp {
+  position: absolute;
+  right: 20px;
+  top: 32px;
+  width: 62px;
+  height: 196px;
+  background: linear-gradient(180deg, rgba(181, 126, 255, 0.42), rgba(181, 126, 255, 0.12));
+  border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+  transform: rotate(-5deg) translateZ(24px);
+}
+
+.css-entry-marker {
+  position: absolute;
+  left: 42px;
+  bottom: 26px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  color: var(--text);
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
+  transform: translateZ(46px);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.css-route {
+  position: absolute;
+  left: 68px;
+  top: 188px;
+  width: 302px;
+  height: 92px;
+  border-top: 7px solid var(--vision-blue);
+  border-right: 7px solid var(--vision-blue);
+  transform: translateZ(35px);
+  border-radius: 0 18px 0 0;
+  filter: drop-shadow(0 0 9px rgba(85, 214, 255, 0.42));
+  animation: routeGlow 2.2s ease-in-out infinite;
+}
+
+.css-route::before {
+  content: "Gate A";
+  position: absolute;
+  left: -28px;
+  top: -26px;
+  color: var(--text);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 9px;
+  font-size: 11px;
+}
+
+.css-target-pin {
+  position: absolute;
+  left: var(--target-left, auto);
+  right: var(--target-right, 112px);
+  top: var(--target-top, 94px);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--vision-blue);
+  transform: translateZ(78px);
+  box-shadow: 0 0 0 12px rgba(85, 214, 255, 0.18), 0 0 42px rgba(85, 214, 255, 0.76);
+}
+
+.css-target-pin::after {
+  content: attr(data-spot);
+  position: absolute;
+  left: 22px;
+  top: -8px;
+  white-space: nowrap;
+  padding: 7px 10px;
+  border-radius: 999px;
+  color: var(--text);
+  background: color-mix(in srgb, var(--bg) 84%, transparent);
+  border: 1px solid rgba(85, 214, 255, 0.42);
+  font-size: 12px;
+  font-weight: 820;
+}
+
+.css-destination-beacon {
+  position: absolute;
+  width: 44px;
+  height: 112px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(85, 214, 255, 0.8), rgba(85, 214, 255, 0));
+  filter: blur(1px) drop-shadow(0 0 18px rgba(85, 214, 255, 0.68));
+  transform: translate(-50%, -76%) translateZ(82px);
+  pointer-events: none;
+  animation: destinationBeaconPulse 2.2s ease-in-out infinite;
+}
+
+.css-target-pin.dynamic {
+  right: auto;
+  transform: translate(-50%, -50%) translateZ(78px);
+}
+
+.css-marker {
+  position: absolute;
+  left: var(--marker-left, 50%);
+  top: var(--marker-top, 50%);
+  transform: translate(-50%, -112%) translateZ(92px);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  color: rgba(247, 251, 255, 0.9);
+  background: rgba(5, 8, 12, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(16px);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.css-marker:hover,
+.css-marker:focus-visible,
+.css-marker.selected {
+  outline: none;
+  border-color: rgba(85, 214, 255, 0.58);
+  box-shadow: 0 0 0 3px rgba(85, 214, 255, 0.14), 0 18px 38px rgba(0, 0, 0, 0.34), 0 0 26px rgba(85, 214, 255, 0.22);
+}
+
+.css-marker::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--marker-color, var(--vision-warning));
+  box-shadow: 0 0 18px var(--marker-color, var(--vision-warning));
+}
+
+.css-marker.target {
+  min-height: 42px;
+  padding: 0 16px;
+  color: #031018;
+  background: rgba(85, 214, 255, 0.96);
+  border-color: rgba(255, 255, 255, 0.46);
+  box-shadow: 0 0 0 8px rgba(85, 214, 255, 0.12), 0 0 42px rgba(85, 214, 255, 0.52);
+}
+
+.css-marker.target::before {
+  background: #031018;
+  box-shadow: none;
+}
+
+.css-route-arrow {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 8px solid var(--vision-blue);
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  transform: translateZ(64px) rotate(var(--arrow-rotation, 0deg));
+  filter: drop-shadow(0 0 10px rgba(85, 214, 255, 0.72));
+  animation: routeArrowPulse 1.6s ease-in-out infinite;
+}
+
+.css-scene-markers .css-route-arrow {
+  transform: rotate(var(--arrow-rotation, 0deg));
+  animation-name: routeArrowPulse2d;
+}
+
+.scene-detail {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 82px;
+  z-index: 17;
+  display: none;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 14px;
+  color: rgba(247, 251, 255, 0.92);
+  background: rgba(5, 8, 12, 0.82);
+  border: 1px solid rgba(85, 214, 255, 0.24);
+  backdrop-filter: blur(18px);
+}
+
+.scene-detail.visible {
+  display: flex;
+}
+
+.scene-detail span {
+  display: block;
+  color: rgba(247, 251, 255, 0.52);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.scene-detail strong {
+  display: block;
+  margin-top: 4px;
+  color: #ffffff;
+  font-size: 15px;
+}
+
+.scene-detail p {
+  margin-top: 6px;
+  max-width: 680px;
+  color: rgba(247, 251, 255, 0.72);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.scene-detail-meta {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.scene-detail-meta span {
+  display: inline-flex;
+  min-height: 24px;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0 8px;
+  color: rgba(247, 251, 255, 0.76);
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.scene-detail button {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  color: rgba(247, 251, 255, 0.72);
+  background: rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+}
+
+.css-camera-cone {
+  position: absolute;
+  left: 198px;
+  top: 42px;
+  width: 74px;
+  height: 94px;
+  background: linear-gradient(180deg, rgba(181, 126, 255, 0.28), rgba(181, 126, 255, 0));
+  clip-path: polygon(50% 0, 0 100%, 100% 100%);
+  transform: translateZ(42px);
+}
+
+.css-deck-legend {
+  position: absolute;
+  left: 24px;
+  bottom: 20px;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  transform: translateZ(55px);
+}
+
+.css-deck-legend span {
+  padding: 5px 8px;
+  border-radius: 999px;
+  color: var(--text);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  border: 1px solid var(--border);
+  font-size: 11px;
+}
+
+.occupancy-legend {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.occupancy-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(247, 251, 255, 0.62);
+  font-size: 10px;
+}
+
+.occupancy-legend i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--legend-color);
+}
+
+.driver-overlay {
+  position: absolute;
+  left: 18px;
+  top: 18px;
+  right: 18px;
+  display: grid;
+  grid-template-columns: minmax(220px, 1.2fr) minmax(180px, 0.9fr) 96px 96px;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 14;
+}
+
+.map-callouts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 12;
+}
+
+.map-label {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--iris-border);
+  background: color-mix(in srgb, var(--iris-bg) 82%, transparent);
+  color: var(--iris-text);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.14);
+  backdrop-filter: blur(14px);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.map-label::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 14px var(--accent-glow);
+}
+
+.map-label.gate {
+  left: 16%;
+  bottom: 23%;
+}
+
+.map-label.ramp {
+  right: 18%;
+  top: 42%;
+}
+
+.map-label.target {
+  right: 26%;
+  top: 30%;
+  border-color: rgba(85, 214, 255, 0.52);
+}
+
+.map-label.target::before {
+  background: var(--vision-blue);
+  box-shadow: 0 0 14px var(--vision-blue-glow);
+}
+
+.vision-controls {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  z-index: 16;
+  display: flex;
+  flex-wrap: wrap;
+
+50% { opacity: 1; transform: translateZ(64px) rotate(var(--arrow-rotation, 0deg)) scale(1.14); }
+}
+
+@keyframes routeArrowPulse2d {
+  0%, 100% { opacity: 0.48; transform: rotate(var(--arrow-rotation, 0deg)) scale(0.92); }
+  50% { opacity: 1; transform: rotate(var(--arrow-rotation, 0deg)) scale(1.14); }
+}
+
+@keyframes targetSpotPulse {
+  0%, 100% { box-shadow: 0 0 0 5px rgba(85, 214, 255, 0.16), 0 0 24px rgba(85, 214, 255, 0.42); }
+  50% { box-shadow: 0 0 0 8px rgba(85, 214, 255, 0.24), 0 0 42px rgba(85, 214, 255, 0.76); }
+}
+
+@keyframes destinationBeaconPulse {
+  0%, 100% { opacity: 0.62; transform: translate(-50%, -76%) translateZ(82px) scaleY(0.92); }
+  50% { opacity: 1; transform: translate(-50%, -76%) translateZ(82px) scaleY(1.08); }
+}
+
+@keyframes scanPulse {
+  0%, 100% { opacity: 0.46; filter: drop-shadow(0 0 10px rgba(85, 214, 255, 0.24)); }
+  50% { opacity: 1; filter: drop-shadow(0 0 24px rgba(85, 214, 255, 0.72)); }
+}
+
+.scan-sweep-active .vision-live-dot,
+.scan-sweep-active .css-camera-cone {
+  animation: scanPulse 1.4s ease-in-out infinite;
+}
+
+.vision-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--vision-blue);
+  box-shadow: 0 0 18px var(--vision-blue);
+}

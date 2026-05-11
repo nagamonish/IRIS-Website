@@ -1,0 +1,257 @@
+/* IRIS / Sightline driver guidance UI
+   Extracted from Sightline_Product_Demo-4.html. Keep selectors stable for the local demo. */
+padding: 18px;
+}
+
+.driver-controls {
+  position: relative;
+  align-content: start;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(85, 214, 255, 0.10), transparent 34%),
+    linear-gradient(135deg, rgba(181, 126, 255, 0.08), transparent),
+    var(--glass);
+  border-color: var(--glass-border);
+  backdrop-filter: blur(22px);
+}
+
+.driver-guidance-panel {
+  display: grid;
+  gap: 12px;
+}
+
+.driver-assignment-card {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  gap: 12px;
+  padding: 18px;
+  border-radius: var(--iris-radius-lg);
+  color: #f7fbff;
+  background:
+    radial-gradient(circle at 88% 12%, rgba(85, 214, 255, 0.22), transparent 30%),
+    linear-gradient(135deg, rgba(85, 214, 255, 0.18), rgba(181, 126, 255, 0.14)),
+    rgba(5, 8, 12, 0.86);
+  border: 1px solid rgba(85, 214, 255, 0.28);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.driver-assignment-card::after {
+  content: "";
+  position: absolute;
+  right: -44px;
+  bottom: -56px;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(85, 214, 255, 0.24), transparent 68%);
+  pointer-events: none;
+}
+
+.driver-assignment-card span,
+.driver-guidance-kicker {
+  color: rgba(247, 251, 255, 0.62);
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.driver-assignment-card h2 {
+  position: relative;
+  z-index: 1;
+  font-size: 28px;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.driver-assignment-meta {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.driver-assignment-meta .status-pill {
+  color: rgba(247, 251, 255, 0.84);
+  background: rgba(255, 255, 255, 0.075);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.driver-facility-card,
+.driver-live-card,
+.driver-permission-card {
+  padding: 14px;
+  border-radius: var(--iris-radius-md);
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.driver-facility-card strong,
+.driver-live-card strong,
+.driver-permission-card strong {
+  display: block;
+  font-size: 15px;
+}
+
+.driver-facility-card p,
+.driver-live-card p,
+.driver-permission-card p {
+  margin-top: 5px;
+  color: var(--iris-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.driver-ai-list {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.driver-ai-list span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 0 9px;
+  border-radius: 999px;
+  color: var(--iris-text-soft);
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid var(--iris-border);
+  font-size: 11px;
+}
+
+.driver-ai-list span::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--vision-blue);
+  box-shadow: 0 0 14px rgba(85, 214, 255, 0.58);
+}
+
+.driver-field-card {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--iris-radius-md);
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.deck-viewport {
+  min-height: 520px;
+  height: clamp(620px, 68vh, 820px);
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, var(--accent-faint), transparent),
+
+gap: 5px;
+  padding: 6px;
+  max-width: min(680px, calc(100% - 416px));
+  border-radius: 18px;
+  background: rgba(5, 8, 12, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+}
+
+.vision-controls button {
+  min-height: 30px;
+  padding: 0 9px;
+  border-radius: 999px;
+  color: rgba(247, 251, 255, 0.72);
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 760;
+}
+
+.vision-controls button:hover,
+.vision-controls button:focus-visible,
+.vision-controls button.active {
+  color: #ffffff;
+  outline: none;
+  background: rgba(85, 214, 255, 0.13);
+  border-color: rgba(85, 214, 255, 0.32);
+}
+
+.vision-hud {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  z-index: 16;
+  width: min(380px, calc(100% - 36px));
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(5, 8, 12, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.24);
+}
+
+.vision-hud-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.vision-hud-head span,
+.vision-hud-grid span {
+  display: block;
+  color: rgba(247, 251, 255, 0.52);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.vision-hud-head strong {
+  display: block;
+  margin-top: 4px;
+  color: #ffffff;
+  font-size: 13px;
+}
+
+.vision-hud-grid {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.vision-hud-grid strong {
+  display: block;
+  margin-top: 4px;
+  color: #ffffff;
+  font-size: 13px;
+}
+
+.vision-meter {
+  margin-top: 12px;
+  height: 4px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.vision-meter span {
+  display: block;
+  width: var(--progress, 42%);
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, rgba(85, 214, 255, 0.2), var(--vision-blue));
+  box-shadow: 0 0 24px var(--vision-blue-glow);
+  transition: width 0.6s ease;
+}
+
+@keyframes routeGlow {
+  0%, 100% { filter: drop-shadow(0 0 8px rgba(85, 214, 255, 0.36)); opacity: 0.86; }
+  50% { filter: drop-shadow(0 0 18px rgba(85, 214, 255, 0.78)); opacity: 1; }
+}
+
+@keyframes routeArrowPulse {
+  0%, 100% { opacity: 0.48; transform: translateZ(64px) rotate(var(--arrow-rotation, 0deg)) scale(0.92); }

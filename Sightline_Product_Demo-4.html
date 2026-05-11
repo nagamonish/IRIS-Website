@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sightline — Product demo</title>
+<link rel="stylesheet" href="iris/css/tokens.css">
+<link rel="stylesheet" href="iris/css/base.css">
+<link rel="stylesheet" href="iris/css/slideshow.css">
+<link rel="stylesheet" href="iris/css/platform.css">
+<link rel="stylesheet" href="iris/css/forms.css">
+<link rel="stylesheet" href="iris/css/layout.css">
+<link rel="stylesheet" href="iris/css/provider.css">
+<link rel="stylesheet" href="iris/css/driver.css">
+<link rel="stylesheet" href="iris/css/parking-3d.css">
+<link rel="stylesheet" href="iris/css/iris-combined.css">
+<link rel="stylesheet" href="iris/css/compat.css">
+<link rel="stylesheet" href="iris/css/responsive.css">
+</head>
+<body>
+
+<main class="iris-platform" id="irisPlatform">
+  <section class="role-gate" id="roleGate" aria-labelledby="roleGateTitle">
+    <div class="gate-copy">
+      <div>
+        <div class="iris-brand">
+          <div class="iris-mark" aria-hidden="true">
+            <svg class="iris-icon" viewBox="0 0 24 24"><path d="M4 12c4.8-6 11.2-6 16 0-4.8 6-11.2 6-16 0Z"/><path d="M12 8.8a3.2 3.2 0 1 1 0 6.4 3.2 3.2 0 0 1 0-6.4Z"/></svg>
+          </div>
+          <span>IRIS Parking OS</span>
+        </div>
+        <div class="gate-title">
+          <h1 id="roleGateTitle">Are you a Driver or Parking Lot Provider?</h1>
+          <p>One role-aware platform for live occupancy, operator inventory, camera-based spot detection, and exact in-lot routing.</p>
+        </div>
+        <div class="platform-status-strip" aria-label="IRIS demo status">
+          <span>Live demo</span>
+          <strong>Camera intelligence, provider operations, and driver guidance share one local state model.</strong>
+          <em>Mock-safe</em>
+        </div>
+        <div class="gate-proof" aria-label="Platform summary">
+          <div class="proof-tile"><strong>Free</strong><span>Driver access across enabled facilities</span></div>
+          <div class="proof-tile"><strong>Paid</strong><span>Provider accounts for inventory operations</span></div>
+          <div class="proof-tile"><strong>Any</strong><span>Universities, apartments, venues, cities, offices, churches, and private lots</span></div>
+        </div>
+      </div>
+      <p class="source-note">Demo seed data includes public UNC Charlotte parking records as sample facilities only. The platform model is provider-neutral.</p>
+    </div>
+    <div class="role-panel">
+      <div class="role-question">Choose your workspace</div>
+      <div class="role-options">
+        <button class="role-card" type="button" data-role-choice="driver">
+          <div class="role-card-head">
+            <h2>Driver</h2>
+            <svg class="iris-icon" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </div>
+          <p>Find availability, receive a floor-zone-spot assignment, and navigate through a 3D deck view. Driver accounts are free.</p>
+          <ul>
+            <li>3D guidance</li>
+            <li>Live occupancy</li>
+            <li>No provider controls</li>
+          </ul>
+        </button>
+        <button class="role-card" type="button" data-role-choice="provider">
+          <div class="role-card-head">
+            <h2>Parking Lot Provider</h2>
+            <svg class="iris-icon" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </div>
+          <p>Register as a paying operator, manage unlimited properties and facilities, assign cameras, define rules, and monitor every spot.</p>
+          <ul>
+            <li>Paid operator plan</li>
+            <li>Unlimited facilities</li>
+            <li>Free parking in managed lots</li>
+          </ul>
+        </button>
+      </div>
+      <button class="iris-btn" type="button" id="openProductDemo">
+        <svg class="iris-icon" viewBox="0 0 24 24"><path d="M5 5h14v14H5z"/><path d="m10 9 5 3-5 3V9z"/></svg>
+        View the original product demo
+      </button>
+    </div>
+  </section>
+
+  <section class="signup-flow" id="providerSignup" aria-labelledby="signupTitle" hidden>
+    <aside class="signup-aside">
+      <div class="iris-brand">
+        <div class="iris-mark" aria-hidden="true">
+          <svg class="iris-icon" viewBox="0 0 24 24"><path d="M4 12c4.8-6 11.2-6 16 0-4.8 6-11.2 6-16 0Z"/><path d="M12 8.8a3.2 3.2 0 1 1 0 6.4 3.2 3.2 0 0 1 0-6.4Z"/></svg>
+        </div>
+        <span>Provider onboarding</span>
+      </div>
+      <h2 id="signupTitle">Create your operator workspace</h2>
+      <p>Provider accounts are paid business workspaces. Drivers remain free, and providers can enable complimentary parking privileges in facilities they manage.</p>
+      <div class="signup-steps">
+        <div class="signup-step"><span>1</span><div>Organization and provider type</div></div>
+        <div class="signup-step"><span>2</span><div>Plan and demo-safe billing</div></div>
+        <div class="signup-step"><span>3</span><div>First property and facility profile</div></div>
+        <div class="signup-step"><span>4</span><div>Operations, validation, and privileges</div></div>
+        <div class="signup-step"><span>5</span><div>Review and enter command center</div></div>
+      </div>
+      <button class="iris-btn small" type="button" id="backToRoles">Back to role selection</button>
+    </aside>
+    <div class="signup-main">
+      <form class="signup-card" id="providerSignupForm">
+        <div class="wizard-summary" aria-label="Provider setup steps">
+          <div class="wizard-card"><span>Step 1</span><strong>Organization</strong></div>
+          <div class="wizard-card"><span>Step 2</span><strong>Plan</strong></div>
+          <div class="wizard-card"><span>Step 3</span><strong>Property</strong></div>
+          <div class="wizard-card"><span>Step 4</span><strong>Operations</strong></div>
+          <div class="wizard-card"><span>Step 5</span><strong>Review</strong></div>
+        </div>
+        <div class="form-grid">
+          <div class="form-section-title">Workspace identity</div>
+          <div class="field">
+            <label for="orgName">Organization name</label>
+            <input id="orgName" name="orgName" value="Crown City Parking Group" required>
+          </div>
+          <div class="field">
+            <label for="providerType">Provider type</label>
+            <select id="providerType" name="providerType" required></select>
+            <small>Choose the operating model closest to your facilities. IRIS stays provider-neutral.</small>
+          </div>
+          <div class="provider-type-grid" aria-label="Provider type quick choices">
+            <label class="provider-type-option"><input type="radio" name="providerTypeChoice" value="University"><strong>University</strong><span>Decks, commuter lots, permits, events.</span></label>
+            <label class="provider-type-option"><input type="radio" name="providerTypeChoice" value="Apartment Complex"><strong>Apartment</strong><span>Resident, guest, staff, and lease rules.</span></label>
+            <label class="provider-type-option"><input type="radio" name="providerTypeChoice" value="Office Building"><strong>Office</strong><span>Tenant, visitor, employee, HQ garages.</span></label>
+            <label class="provider-type-option"><input type="radio" name="providerTypeChoice" value="Event Venue"><strong>Venue</strong><span>High-surge events and temporary routing.</span></label>
+            <label class="provider-type-option"><input type="radio" name="providerTypeChoice" value="Shopping Center"><strong>Shopping center</strong><span>Retail, curbside, tenant, and validation inventory.</span></label>
+            <label class="provider-type-option"><input type="radio" name="providerTypeChoice" value="Municipal Government"><strong>Municipality</strong><span>Street, civic, permit, and public lots.</span></label>
+            <label class="provider-type-option"><input type="radio" name="providerTypeChoice" value="Hospital"><strong>Hospital</strong><span>Patient, visitor, staff, emergency, and ADA priority.</span></label>
+            <label class="provider-type-option"><input type="radio" name="providerTypeChoice" value="Private Business"><strong>Private business</strong><span>Customer, employee, fleet, visitor, and validation access.</span></label>
+            <label class="provider-type-option"><input type="radio" name="providerTypeChoice" value="Church"><strong>Church</strong><span>Weekly demand, events, shared lots, and volunteers.</span></label>
+            <label class="provider-type-option"><input type="radio" name="providerTypeChoice" value="Individual Property Owner"><strong>Private owner</strong><span>Small lots, driveways, private leases, and guest rules.</span></label>
+            <label class="provider-type-option"><input type="radio" name="providerTypeChoice" value="Commercial Parking Company" checked><strong>Commercial operator</strong><span>Multi-client, multi-property portfolios.</span></label>
+            <label class="provider-type-option"><input type="radio" name="providerTypeChoice" value="Other"><strong>Other</strong><span>Any operator model with configurable rules and zones.</span></label>
+          </div>
+          <div class="field">
+            <label for="contactName">Primary contact</label>
+            <input id="contactName" name="contactName" value="Avery Morgan" required>
+          </div>
+          <div class="field">
+            <label for="contactEmail">Work email</label>
+            <input id="contactEmail" name="contactEmail" type="email" value="ops@example.com" required>
+          </div>
+          <div class="form-section-title">Plan and launch settings</div>
+          <div class="field">
+            <label for="billingPlan">Billing plan</label>
+            <select id="billingPlan" name="billingPlan">
+              <option>Operator Pro - paid monthly</option>
+              <option>Enterprise Portfolio - paid annual</option>
+              <option>Public Sector - paid contract</option>
+            </select>
+          </div>
+          <div class="billing-card-grid" aria-label="Billing plan options">
+            <label class="billing-plan-card"><input type="radio" name="billingPlanChoice" value="Operator Pro - paid monthly" checked><span class="recommended-badge">Recommended</span><strong>Operator Pro</strong><span>Paid monthly demo workspace for active parking operations.</span></label>
+            <label class="billing-plan-card"><input type="radio" name="billingPlanChoice" value="Enterprise Portfolio - paid annual"><strong>Enterprise Portfolio</strong><span>Annual portfolio plan for large multi-property operators.</span></label>
+            <label class="billing-plan-card"><input type="radio" name="billingPlanChoice" value="Public Sector - paid contract"><strong>Public Sector</strong><span>Contract-style plan for campuses, cities, and agencies.</span></label>
+          </div>
+          <div class="form-section-title">First property</div>
+          <div class="field">
+            <label for="firstProperty">First property or portfolio name</label>
+            <input id="firstProperty" name="firstProperty" value="Crown City Uptown Portfolio">
+          </div>
+          <div class="field">
+            <label for="firstPropertyAddress">Property address</label>
+            <input id="firstPropertyAddress" name="firstPropertyAddress" value="201 S Tryon St, Charlotte, NC">
+          </div>
+          <div class="field">
+            <label for="firstFacilityType">Facility type</label>
+            <select id="firstFacilityType" name="firstFacilityType">
+              <option>Garage</option>
+              <option>Deck</option>
+              <option>Surface Lot</option>
+              <option>Mixed Facility</option>
+              <option>Private Lot</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="firstCapacity">Launch capacity</label>
+            <input id="firstCapacity" name="firstCapacity" type="number" min="1" value="640">
+          </div>
+          <div class="field">
+            <label for="firstLevels">Levels</label>
+            <input id="firstLevels" name="firstLevels" type="number" min="1" value="5">
+          </div>
+          <div class="form-section-title">Operations</div>
+          <div class="field">
+            <label for="onboardingHours">Operating hours</label>
+            <input id="onboardingHours" name="onboardingHours" value="24/7 with event-mode overrides">
+          </div>
+          <div class="field">
+            <label for="onboardingValidation">Validation model</label>
+            <input id="onboardingValidation" name="onboardingValidation" value="Visitor validation, monthly permits, and provider comp parking">
+          </div>
+          <div class="field full">
+            <label for="providerNotes">Operating notes</label>
+            <textarea id="providerNotes" name="providerNotes">Mixed-use decks, office visitor parking, and private monthly permit areas.</textarea>
+          </div>
+          <div class="field full">
+            <label class="check-row"><input type="checkbox" id="freeParking" checked> Enable free provider parking in lots managed by this account</label>
+          </div>
+          <div class="field full">
+            <div class="intelligence-card">
+              <strong>Review and launch</strong>
+              <span>IRIS will create a paid provider workspace, keep all demo data local, seed an editable first facility, and open the operator command center with camera intelligence ready.</span>
+            </div>
+          </div>
+        </div>
+        <div class="drawer-actions">
+          <button class="iris-btn primary" type="submit">
+            <svg class="iris-icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+            Create provider workspace
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="app-shell" id="appShell" hidden>
+    <aside class="app-sidebar">
+      <div class="iris-brand">
+        <div class="iris-mark" aria-hidden="true">
+          <svg class="iris-icon" viewBox="0 0 24 24"><path d="M4 12c4.8-6 11.2-6 16 0-4.8 6-11.2 6-16 0Z"/><path d="M12 8.8a3.2 3.2 0 1 1 0 6.4 3.2 3.2 0 0 1 0-6.4Z"/></svg>
+        </div>
+        <span>IRIS Parking OS</span>
+      </div>
+      <div class="role-badge">
+        <span>Current role</span>
+        <strong id="currentRoleLabel">Provider</strong>
+      </div>
+      <div class="sidebar-status" id="sidebarStatus" aria-label="Platform status"></div>
+      <nav class="side-nav-app" id="roleNav" aria-label="Role navigation"></nav>
+      <div class="sidebar-foot">
+        <button class="iris-btn slideshow-link" type="button" id="returnToSlideshow">
+          <svg class="iris-icon" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/><path d="M20 12H9"/></svg>
+          Slideshow
+        </button>
+        <button class="iris-btn" type="button" id="switchRole">
+          <svg class="iris-icon" viewBox="0 0 24 24"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
+          Switch role
+        </button>
+        <button class="iris-btn small" type="button" id="resetDemo">Reset demo data</button>
+      </div>
+    </aside>
+
+    <section class="app-main">
+      <header class="commandbar">
+        <div>
+          <h1 id="viewTitle">Provider command center</h1>
+          <p id="viewSubtitle">Portfolio-wide parking operations, inventory, camera inference, rules, and revenue.</p>
+        </div>
+        <div class="command-actions" id="viewActions"></div>
+      </header>
+
+      <section class="view" id="providerView" aria-labelledby="viewTitle">
+        <div class="provider-hero" id="providerHero"></div>
+        <div class="metrics-grid" id="providerMetrics"></div>
+        <div class="ops-rail" id="providerOpsRail" aria-label="Provider operations snapshot"></div>
+        <div class="workspace-grid">
+      <div class="panel table-scroll">
+            <div class="panel-head">
+              <div>
+                <h2>Properties and parking facilities</h2>
+                <p>One provider account can hold unlimited addresses and lots.</p>
+              </div>
+            <div class="property-tabs" id="propertyTabs"></div>
+          </div>
+            <div class="facility-toolbar" aria-label="Facility controls">
+              <input class="mini-input" id="facilitySearch" type="search" placeholder="Search facilities, addresses, rules">
+              <select id="facilitySort" aria-label="Sort facilities">
+                <option value="occupancy-desc">Highest occupancy</option>
+                <option value="open-desc">Most open spaces</option>
+                <option value="capacity-desc">Largest capacity</option>
+                <option value="name-asc">Name A-Z</option>
+              </select>
+              <span class="status-pill" id="facilityCountChip">0 facilities</span>
+            </div>
+            <table class="lot-table">
+              <thead>
+                <tr>
+                  <th>Facility</th>
+                  <th>Type</th>
+                  <th>Capacity</th>
+                  <th>Open</th>
+                  <th>Rules</th>
+                  <th>Cameras</th>
+                </tr>
+              </thead>
+              <tbody id="lotRows"></tbody>
+            </table>
+          </div>
+          <aside class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Selected facility</h2>
+                <p>Inventory, access rules, pricing, and camera assignments.</p>
+              </div>
+            </div>
+            <div class="lot-detail" id="lotDetail"></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="detectionView">
+        <div class="detection-hero" id="detectionHero"></div>
+        <div class="workspace-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Camera-to-space detection</h2>
+                <p>Installed cameras infer stall geometry, map spots to levels and zones, and publish live occupancy.</p>
+              </div>
+              <button class="iris-btn primary" type="button" id="runScan">
+                <svg class="iris-icon" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>
+                Run scan
+              </button>
+            </div>
+            <div class="pipeline-list" id="pipelineList"></div>
+          </div>
+          <aside class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Camera assignments</h2>
+                <p>Camera mapping by lot, level, and zone.</p>
+              </div>
+            </div>
+            <div class="camera-list" id="cameraList"></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="driverView">
+        <div class="driver-context-bar" id="driverContextBar"></div>
+        <div class="driver-layout">
+          <div class="driver-card deck-viewport tesla-visual">
+            <canvas id="deckCanvas" aria-label="3D parking deck visualization"></canvas>
+            <div class="driver-overlay">
+              <div class="readout primary"><span>Assigned spot</span><strong id="driverSpotReadout">Level 3 · Zone B · B-329</strong></div>
+              <div class="readout"><span>Live status</span><strong id="driverStatusReadout">Open and reserved</strong></div>
+              <div class="readout compact"><span>ETA</span><strong id="hudEtaLabel">1:20</strong></div>
+              <div class="readout compact"><span>Walk</span><strong id="hudWalkLabel">186 ft</strong></div>
+            </div>
+            <div class="map-callouts" aria-hidden="true">
+              <div class="map-label gate" id="mapGateLabel">Gate A</div>
+              <div class="map-label ramp" id="mapRampLabel">Ramp up</div>
+              <div class="map-label target" id="mapTargetLabel">Spot B-329</div>
+              <div class="map-label camera" id="mapCameraLabel">Camera B3</div>
+            </div>
+            <div class="vision-controls" aria-label="3D parking visualization controls">
+              <button type="button" data-vision-mode="driver" aria-label="Guidance camera view">Guidance</button>
+              <button type="button" data-vision-mode="orbit" aria-label="Orbit camera view">Orbit</button>
+              <button type="button" data-vision-mode="top" aria-label="Top-down active level view">Top</button>
+              <button type="button" data-vision-mode="focus" aria-label="Focus destination B-329">Focus</button>
+              <button type="button" data-vision-mode="pan" aria-label="Pan inspection view">Pan</button>
+              <button type="button" data-vision-action="isolate" aria-label="Isolate active level">Isolate</button>
+              <button type="button" data-vision-action="reset" aria-label="Reset 3D view">Reset</button>
+              <button type="button" data-vision-zoom="out" aria-label="Zoom out">-</button>
+              <button type="button" data-vision-zoom="in" aria-label="Zoom in">+</button>
+            </div>
+            <div class="vision-hud" aria-live="polite">
+              <div class="vision-hud-head">
+                <div>
+                  <span>Autopark vision</span>
+                  <strong id="visionSyncLabel">Live camera sync</strong>
+                </div>
+                <i class="vision-live-dot" aria-hidden="true"></i>
+              </div>
+              <div class="vision-hud-grid">
+                <div><span>Floor</span><strong id="visionFloorLabel">L3</strong></div>
+                <div><span>Zone</span><strong id="visionZoneLabel">Permit</strong></div>
+                <div><span>Route</span><strong id="visionRouteLabel">42%</strong></div>
+                <div><span>Confidence</span><strong id="visionConfidenceLabel">98%</strong></div>
+                <div><span>Last scan</span><strong id="visionScanLabel">Idle</strong></div>
+                <div><span>Spaces</span><strong id="visionSpacesLabel">0 changed</strong></div>
+              </div>
+              <div class="vision-meter" aria-hidden="true"><span id="visionProgressBar"></span></div>
+              <div class="occupancy-legend" aria-label="Parking occupancy legend">
+                <span><i style="--legend-color: var(--vision-open);"></i>Open</span>
+                <span><i style="--legend-color: var(--vision-occupied);"></i>Full</span>
+                <span><i style="--legend-color: var(--vision-blue);"></i>Target</span>
+                <span><i style="--legend-color: var(--vision-warning);"></i>Camera</span>
+              </div>
+            </div>
+            <div class="scene-detail" id="sceneDetail" aria-live="polite">
+              <div>
+                <span id="sceneDetailType">Selected marker</span>
+                <strong id="sceneDetailTitle">Spot B-329</strong>
+                <p id="sceneDetailBody">Level 3 · Zone B · Open and assigned.</p>
+                <div class="scene-detail-meta" id="sceneDetailMeta"></div>
+              </div>
+              <button type="button" id="sceneDetailClose" aria-label="Close marker detail">x</button>
+            </div>
+          </div>
+          <aside class="driver-card driver-controls">
+            <div class="driver-guidance-panel" id="driverGuidancePanel"></div>
+            <div class="driver-field-card">
+              <div class="field">
+                <label for="driverLotSelect">Parking facility</label>
+                <select id="driverLotSelect"></select>
+              </div>
+              <div class="driver-facility-card" id="driverFacilityCard"></div>
+            </div>
+            <div class="driver-field-card">
+              <div class="panel-head" style="margin-bottom: 8px;">
+                <div>
+                  <h2>Deck level</h2>
+                  <p>Exact floor, zone, and spot routing</p>
+                </div>
+              </div>
+              <div class="level-tabs" id="driverLevels"></div>
+              <button class="iris-btn small return-level" type="button" id="returnAssignedLevel" hidden>Return to assigned level</button>
+            </div>
+            <div class="route-card">
+              <strong id="routePrimary">Enter Gate A, climb to Level 3</strong>
+              <span id="routeSecondary">Follow the highlighted route to Zone B. Your destination is spot B-329, two bays past camera B3.</span>
+              <div class="route-waypoints" id="routeWaypoints"></div>
+            </div>
+            <div class="driver-intel-grid" id="driverIntelGrid"></div>
+            <div class="assist-card" id="driverReasonCard"></div>
+            <div class="route-steps" id="driverRouteSteps"></div>
+            <div class="panel" style="box-shadow: none;">
+              <div class="panel-head">
+                <div>
+                  <h2>Driver permissions</h2>
+                  <p>Drivers cannot manage lots or camera rules.</p>
+                </div>
+              </div>
+              <div class="permission-list" id="driverPermissions"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="accountView">
+        <div class="workspace-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Account and permissions</h2>
+                <p>Role-based access controls determine what modules are available.</p>
+              </div>
+            </div>
+            <div class="permission-list" id="accountPermissions"></div>
+          </div>
+          <aside class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Provider coverage model</h2>
+                <p>Supported operator types are generalized across business models.</p>
+              </div>
+            </div>
+            <div id="providerTypesList" class="property-tabs"></div>
+          </aside>
+        </div>
+      </section>
+    </section>
+  </section>
+
+  <div class="drawer-backdrop" id="lotDrawer" hidden>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="lotDrawerTitle">
+      <div class="drawer-head">
+        <div>
+          <h2 id="lotDrawerTitle">Add parking lot</h2>
+          <p class="source-note">Use one form for decks, garages, surface lots, private lots, street parking, and provider-specific inventory models.</p>
+        </div>
+        <button class="iris-btn small" type="button" id="closeLotDrawer">Close</button>
+      </div>
+      <form id="lotForm">
+        <input type="hidden" id="lotId" name="lotId">
+        <div class="form-grid">
+          <div class="drawer-section">
+            <div class="form-section-title">Basics</div>
+            <div class="field">
+              <label for="lotName">Lot name</label>
+              <input id="lotName" name="lotName" required>
+              <small>Use a name operators and drivers will recognize.</small>
+            </div>
+            <div class="field">
+              <label for="lotType">Lot type</label>
+              <select id="lotType" name="lotType">
+                <option>Deck</option>
+                <option>Surface Lot</option>
+                <option>Garage</option>
+                <option>Street Parking</option>
+                <option>Private Lot</option>
+                <option>Mixed Facility</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="lotAddress">Lot address</label>
+              <input id="lotAddress" name="lotAddress" required>
+            </div>
+          </div>
+          <div class="drawer-section">
+            <div class="form-section-title">Capacity, levels, and zones</div>
+            <div class="field">
+              <label for="levels">Number of floors / levels</label>
+              <input id="levels" name="levels" type="number" min="1" value="1" required>
+            </div>
+            <div class="field">
+              <label for="capacity">Total capacity</label>
+              <input id="capacity" name="capacity" type="number" min="1" value="120" required>
+            </div>
+            <div class="field full">
+              <label for="spotCounts">Spot count per level</label>
+              <input id="spotCounts" name="spotCounts" placeholder="120 or 80, 85, 90">
+              <small>Leave blank and IRIS will distribute capacity evenly across levels.</small>
+            </div>
+            <div class="computed-summary" id="lotComputedSummary" aria-live="polite"></div>
+          </div>
+          <div class="drawer-section">
+            <div class="form-section-title">Special inventory</div>
+            <div class="field">
+              <label for="reservedSpots">Reserved spots</label>
+              <input id="reservedSpots" name="reservedSpots" type="number" min="0" value="0">
+            </div>
+            <div class="field">
+              <label for="handicapSpots">ADA / handicap spots</label>
+              <input id="handicapSpots" name="handicapSpots" type="number" min="0" value="0">
+            </div>
+            <div class="field">
+              <label for="evSpots">EV charging spots</label>
+              <input id="evSpots" name="evSpots" type="number" min="0" value="0">
+            </div>
+            <div class="field">
+              <label for="staffSpots">Staff / permit-only spots</label>
+              <input id="staffSpots" name="staffSpots" type="number" min="0" value="0">
+            </div>
+            <div class="field">
+              <label for="visitorSpots">Visitor spots</label>
+              <input id="visitorSpots" name="visitorSpots" type="number" min="0" value="0">
+            </div>
+          </div>
+          <div class="drawer-section">
+            <div class="form-section-title">Operating rules</div>
+            <div class="field">
+              <label for="operatingHours">Operating hours</label>
+              <input id="operatingHours" name="operatingHours" value="24/7">
+            </div>
+            <div class="field full">
+              <label for="pricingRules">Pricing rules / validation rules</label>
+              <textarea id="pricingRules" name="pricingRules"></textarea>
+            </div>
+            <div class="field full">
+              <label for="restrictions">Custom restrictions</label>
+              <textarea id="restrictions" name="restrictions"></textarea>
+            </div>
+            <div class="field full">
+              <label for="notes">Notes / metadata</label>
+              <textarea id="notes" name="notes"></textarea>
+            </div>
+          </div>
+          <div class="drawer-section">
+            <div class="form-section-title">Cameras and spatial twin</div>
+            <div class="field full">
+              <label for="cameraAssignments">Camera assignments per lot / zone / level</label>
+              <textarea id="cameraAssignments" name="cameraAssignments" placeholder="Gate A, Level 1, Zone A, RTSP camera URL or asset id"></textarea>
+              <small>Each line can include camera ID, level, zone, and status. IRIS converts this into camera coverage zones.</small>
+            </div>
+            <div class="field full">
+              <label for="spatialLayoutNotes">3D spatial layout / CAD notes</label>
+              <textarea id="spatialLayoutNotes" name="spatialLayoutNotes" placeholder="Optional: floor origins, entrance / exit coordinates, ramp positions, driving lanes, wall segments, obstacles, camera coverage zones"></textarea>
+            </div>
+            <div class="field full">
+              <label for="lotImages">Upload lot images / maps</label>
+              <input id="lotImages" name="lotImages" type="file" multiple accept="image/*,.pdf">
+            </div>
+          </div>
+        </div>
+        <div class="drawer-actions">
+          <button class="iris-btn danger" type="button" id="deleteLot">Delete lot</button>
+          <button class="iris-btn" type="button" id="cancelLot">Cancel</button>
+          <button class="iris-btn primary" type="submit">Save lot</button>
+        </div>
+      </form>
+    </aside>
+  </div>
+</main>
+
+<button class="platform-return" id="returnToPlatform" type="button" aria-label="Open parking platform" title="Open parking platform">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M5 7h14M5 12h14M5 17h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+  </svg>
+</button>
+
+<div class="stage">
+
+  <!-- SCENE A: TITLE -->
+  <div class="scene" data-scene="a">
+      <div class="title-wrap">
+        <div class="eyebrow">Sightline · Product demo</div>
+        <div class="wordmark">Sightline<span class="dot">.</span></div>
+        <div class="tagline">Never circle again.</div>
+        <button class="demo-launch" type="button" data-launch-platform>Launch IRIS Platform</button>
+      </div>
+  </div>
+
+  <!-- SCENE A2: THE ENGINE -->
+  <div class="scene" data-scene="a2">
+    <div class="engine-wrap">
+      <div class="engine-eyebrow">Powered by</div>
+      <div class="engine-name">IRIS<span class="dot">.</span></div>
+      <div class="engine-expand">INFINITE REAL-TIME INTELLIGENCE SYSTEM</div>
+      <div class="engine-desc">The AI engine behind Sightline. IRIS turns any security camera into a live parking sensor — watching every spot, every second.</div>
+      <div class="engine-pillars">
+        <div class="pillar" id="p1">
+          <div class="pn">01</div>
+          <div class="ph">Sees</div>
+          <div class="ps">Every camera feed</div>
+        </div>
+        <div class="pillar" id="p2">
+          <div class="pn">02</div>
+          <div class="ph">Learns</div>
+          <div class="ps">Lot geometry, automatically</div>
+        </div>
+        <div class="pillar" id="p3">
+          <div class="pn">03</div>
+          <div class="ph">Tells</div>
+          <div class="ps">Drivers and operators, live</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE B: LOCATION AWARENESS -->
+  <div class="scene" data-scene="b">
+    <div class="two-col">
+      <div class="side-label">
+        <div class="eyebrow">Location awareness</div>
+        <h2>Check before you drive.</h2>
+        <p>Enter any address. See live occupancy for that destination before you leave the house. Percentage. Color. Updated every second.</p>
+        <div class="caption">No more guessing</div>
+      </div>
+      <div class="phone">
+        <div class="screen">
+          <div class="status-bar">
+            <div>9:41</div>
+            <div class="status-icons">
+              <div class="bars"><div></div><div></div><div></div><div></div></div>
+              <div class="battery"><div class="battery-fill"></div></div>
+            </div>
+          </div>
+          <div class="app-header">
+            <div class="brand">Sightline</div>
+            <div class="h">Check a destination</div>
+          </div>
+          <div class="search-input">
+            <span class="typed-address" id="typedAddr">400 S Tryon St, Charlotte</span><span class="caret"></span>
+          </div>
+          <div class="location-card" id="locCard">
+            <div class="name">Bank of America Tower</div>
+            <div class="addr">400 S Tryon St · Uptown Charlotte</div>
+            <div class="occ-row">
+              <div>
+                <div class="occ-label">Occupancy</div>
+                <div class="big-occ full">
+                  <span class="pct">87</span><span class="unit">%</span>
+                </div>
+              </div>
+              <div style="text-align: right;">
+                <div class="occ-label">Open spots</div>
+                <div style="font-size: 28px; font-weight: 500; color: var(--status-full);">13</div>
+              </div>
+            </div>
+            <div class="occ-bar"><div class="occ-fill" id="occFill"></div></div>
+            <div class="live-chip"><div class="dot"></div>LIVE · UPDATED 0.4s AGO</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE C: LOT AWARENESS -->
+  <div class="scene" data-scene="c">
+    <div class="two-col">
+      <div class="side-label">
+        <div class="eyebrow">Lot awareness</div>
+        <h2>See every deck nearby.</h2>
+        <p>Sightline shows all parking decks around you — live. Color and percent tell you instantly whether a lot is open, filling up, or full.</p>
+        <div class="caption">Pick smart. Drive less.</div>
+      </div>
+      <div class="phone">
+        <div class="screen">
+          <div class="status-bar">
+            <div>9:42</div>
+            <div class="status-icons">
+              <div class="bars"><div></div><div></div><div></div><div></div></div>
+              <div class="battery"><div class="battery-fill"></div></div>
+            </div>
+          </div>
+          <div class="app-header">
+            <div class="brand">Sightline</div>
+            <div class="h">Nearby decks</div>
+          </div>
+          <div class="nearby-list" id="nearbyList">
+            <div class="nearby-card">
+              <div class="info"><div class="n">7th Street Deck</div><div class="d">0.2 mi · 400 spots</div></div>
+              <div class="pill full">94% · Full</div>
+            </div>
+            <div class="nearby-card">
+              <div class="info"><div class="n">Parking Deck A</div><div class="d">0.4 mi · 200 spots</div></div>
+              <div class="pill open">34% · Open</div>
+            </div>
+            <div class="nearby-card">
+              <div class="info"><div class="n">Stonewall Garage</div><div class="d">0.5 mi · 280 spots</div></div>
+              <div class="pill filling">71% · Filling</div>
+            </div>
+            <div class="nearby-card">
+              <div class="info"><div class="n">College St Lot</div><div class="d">0.7 mi · 120 spots</div></div>
+              <div class="pill open">22% · Open</div>
+            </div>
+            <div class="nearby-card">
+              <div class="info"><div class="n">Tryon Deck</div><div class="d">0.9 mi · 500 spots</div></div>
+              <div class="pill full">88% · Full</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE D: DRIVER 1 -->
+  <div class="scene" data-scene="d">
+    <div class="two-col">
+      <div class="side-label">
+        <div class="eyebrow">Driver 1 · Inside the lot</div>
+        <h2>Straight to the open spot.</h2>
+        <p>Once inside a Sightline-equipped lot, the cameras know exactly which spots are open. Turn-by-turn directions guide you to one — no circling the aisles.</p>
+        <div class="caption">In-lot navigation · Sightline only</div>
+      </div>
+      <div class="phone">
+        <div class="screen">
+          <div class="status-bar">
+            <div>9:45</div>
+            <div class="status-icons">
+              <div class="bars"><div></div><div></div><div></div><div></div></div>
+              <div class="battery"><div class="battery-fill"></div></div>
+            </div>
+          </div>
+          <div class="lot-view">
+            <div class="inlot-hud" id="hud1">
+              <div class="arrow">
+                <svg viewBox="0 0 24 24"><path d="M4 14h10v4l6-6-6-6v4H4v4z"/></svg>
+              </div>
+              <div class="text">
+                <div class="dist">Head to <span style="color: var(--accent);">P7</span></div>
+                <div class="instr">Row 1 · 60 ft ahead on right</div>
+              </div>
+            </div>
+            <div class="lot-diagram">
+              <div class="lot-title-chip">
+                <div class="dot"></div>
+                <div class="l">PARKING DECK A · LEVEL 2</div>
+              </div>
+              <div class="lot-grid">
+                <div class="lot-row">
+                  <div class="lot-spot taken">P1</div>
+                  <div class="lot-spot taken">P2</div>
+                  <div class="lot-spot open">P3</div>
+                  <div class="lot-spot taken">P4</div>
+                  <div class="lot-spot taken">P5</div>
+                  <div class="lot-spot taken">P6</div>
+                  <div class="lot-spot target">P7</div>
+                </div>
+                <div class="lot-row">
+                  <div class="lot-spot taken">P8</div>
+                  <div class="lot-spot open">P9</div>
+                  <div class="lot-spot taken">P10</div>
+                  <div class="lot-spot taken">P11</div>
+                  <div class="lot-spot taken">P12</div>
+                  <div class="lot-spot taken">P13</div>
+                  <div class="lot-spot open">P14</div>
+                </div>
+                <!-- Animated route path from driver start to P7 — inside grid for coord alignment -->
+                <svg class="route-overlay" viewBox="0 0 100 100" preserveAspectRatio="none">
+                  <path class="route-path halo" id="routeHalo1" d="M 50 95 L 50 60 L 93 60 L 93 20"/>
+                  <path class="route-path main" id="routeMain1" d="M 50 95 L 50 60 L 93 60 L 93 20"/>
+                  <path class="route-flow" id="routeFlow1" d="M 50 95 L 50 60 L 93 60 L 93 20"/>
+                </svg>
+                <div class="route-arrow" id="routeArrow1" style="top: 20%; left: 93%;">
+                  <svg viewBox="0 0 24 24"><path fill="var(--accent)" d="M12 2 L22 18 L12 14 L2 18 Z"/></svg>
+                </div>
+                <div class="driver-dot" id="driver1"></div>
+              </div>
+            </div>
+            <div class="spot-info-card" id="spotCard1">
+              <div class="row">
+                <div>
+                  <div class="big"><span class="highlight">Spot P7</span></div>
+                  <div class="sub">Level 2 · Reserved for you</div>
+                </div>
+                <div style="text-align: right;">
+                  <div class="big" style="color: var(--accent);">60 ft</div>
+                  <div class="sub">Arriving</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE E: DRIVER 2 REROUTE -->
+  <div class="scene" data-scene="e">
+    <div class="two-col">
+      <div class="side-label">
+        <div class="eyebrow">Driver 2 · Behind them</div>
+        <h2>Next-nearest, automatically.</h2>
+        <p>The second driver is already heading to the same deck. The moment the first driver takes P7, Sightline reroutes driver two — in real time — to the next open spot. No conflict. No circling.</p>
+        <div class="caption">Two drivers. Two spots. Zero overlap.</div>
+      </div>
+      <div class="phone">
+        <div class="screen">
+          <div class="status-bar">
+            <div>9:46</div>
+            <div class="status-icons">
+              <div class="bars"><div></div><div></div><div></div><div></div></div>
+              <div class="battery"><div class="battery-fill"></div></div>
+            </div>
+          </div>
+          <div class="lot-view">
+            <div class="reroute-banner" id="rerouteBanner">
+              <div class="icon"></div>
+              <div>P7 just taken — rerouting to P3</div>
+            </div>
+            <div class="inlot-hud" id="hud2">
+              <div class="arrow">
+                <svg viewBox="0 0 24 24"><path d="M20 14H10v4l-6-6 6-6v4h10v4z"/></svg>
+              </div>
+              <div class="text" id="hud2Text">
+                <div class="dist">Head to <span style="color: var(--accent);">P7</span></div>
+                <div class="instr">Row 1 · 60 ft ahead on right</div>
+              </div>
+            </div>
+            <div class="lot-diagram">
+              <div class="lot-title-chip">
+                <div class="dot"></div>
+                <div class="l">PARKING DECK A · LEVEL 2</div>
+              </div>
+              <div class="lot-grid">
+                <div class="lot-row">
+                  <div class="lot-spot taken">P1</div>
+                  <div class="lot-spot taken">P2</div>
+                  <div class="lot-spot open" id="sp3b">P3</div>
+                  <div class="lot-spot taken">P4</div>
+                  <div class="lot-spot taken">P5</div>
+                  <div class="lot-spot taken">P6</div>
+                  <div class="lot-spot target" id="sp7b">P7</div>
+                </div>
+                <div class="lot-row">
+                  <div class="lot-spot taken">P8</div>
+                  <div class="lot-spot open">P9</div>
+                  <div class="lot-spot taken">P10</div>
+                  <div class="lot-spot taken">P11</div>
+                  <div class="lot-spot taken">P12</div>
+                  <div class="lot-spot taken">P13</div>
+                  <div class="lot-spot open">P14</div>
+                </div>
+                <!-- Route overlay — inside grid for coord alignment -->
+                <svg class="route-overlay" viewBox="0 0 100 100" preserveAspectRatio="none">
+                  <path class="route-path halo" id="routeHalo2" d="M 50 95 L 50 60 L 93 60 L 93 20"/>
+                  <path class="route-path main" id="routeMain2" d="M 50 95 L 50 60 L 93 60 L 93 20"/>
+                  <path class="route-flow" id="routeFlow2" d="M 50 95 L 50 60 L 93 60 L 93 20"/>
+                </svg>
+                <div class="route-arrow" id="routeArrow2" style="top: 20%; left: 93%;">
+                  <svg viewBox="0 0 24 24"><path fill="var(--accent)" id="routeArrowFill" d="M12 2 L22 18 L12 14 L2 18 Z"/></svg>
+                </div>
+                <div class="driver-dot" id="driver2"></div>
+              </div>
+            </div>
+            <div class="spot-info-card" id="spotCard2">
+              <div class="row">
+                <div>
+                  <div class="big"><span class="highlight" id="spotLabel">Spot P7</span></div>
+                  <div class="sub" id="spotSub">Level 2 · Heading in</div>
+                </div>
+                <div style="text-align: right;">
+                  <div class="big" style="color: var(--accent);" id="spotDist">60 ft</div>
+                  <div class="sub">Arriving</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE F: DASHBOARD -->
+  <div class="scene" data-scene="f">
+    <div class="dashboard">
+      <div class="dash-header">
+        <div class="dash-title">
+          <div class="eyebrow">Operator view</div>
+          <h2>Every lot. One dashboard.</h2>
+          <p>Real-time occupancy. Historical trends. Revenue at a glance.</p>
+        </div>
+        <div class="dash-live">
+          <div class="dot"></div>
+          <div>LIVE · UPDATED 0.4s AGO</div>
+        </div>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="l">Revenue today</div>
+          <div class="v">$<span class="revenue-counter" id="rev">8,200</span></div>
+          <div class="delta">▲ 12% vs yesterday</div>
+        </div>
+        <div class="kpi">
+          <div class="l">Occupancy</div>
+          <div class="v"><span class="revenue-counter" id="occ">72</span><span class="unit">%</span></div>
+          <div class="delta">▲ 4% vs avg</div>
+        </div>
+        <div class="kpi">
+          <div class="l">Cars today</div>
+          <div class="v"><span class="revenue-counter" id="cars">1,800</span></div>
+          <div class="delta">▲ 218 vs yesterday</div>
+        </div>
+        <div class="kpi">
+          <div class="l">Avg stay</div>
+          <div class="v">2.4<span class="unit">hrs</span></div>
+          <div class="delta down">▼ 0.2 hrs</div>
+        </div>
+      </div>
+      <div class="dash-main">
+        <div class="chart-panel">
+          <div class="panel-header">
+            <h4>Hourly occupancy</h4>
+            <div class="sub">TODAY · 6AM – NOW</div>
+          </div>
+          <div class="chart-area"><div class="bars-chart" id="barsChart"></div></div>
+        </div>
+        <div class="lots-list" id="lotsList">
+          <div class="panel-header" style="margin-bottom: 8px;">
+            <h4>Your lots</h4>
+            <div class="sub">5 ACTIVE</div>
+          </div>
+          <div class="lot-item"><div><div class="name">Deck A · Uptown</div><div class="sub">200 spots</div></div><div class="status open">12 open</div></div>
+          <div class="lot-item"><div><div class="name">Lot B · West End</div><div class="sub">80 spots</div></div><div class="status filling">4 open</div></div>
+          <div class="lot-item"><div><div class="name">Garage C · Midtown</div><div class="sub">350 spots</div></div><div class="status full">Full</div></div>
+          <div class="lot-item"><div><div class="name">Lot D · Airport</div><div class="sub">120 spots</div></div><div class="status open">38 open</div></div>
+          <div class="lot-item"><div><div class="name">Deck E · Stadium</div><div class="sub">500 spots</div></div><div class="status filling">19 open</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE G: CLOSE -->
+  <div class="scene" data-scene="g">
+    <div class="close-wrap">
+      <div class="eyebrow">Sightline</div>
+      <h1>One platform. Every driver. Everywhere.</h1>
+      <div class="sub">The intelligence layer for parking, for the world.</div>
+      <button class="demo-launch" type="button" data-launch-platform>Launch IRIS Platform</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="demo-progress" id="demoProgress" aria-label="Product demo progress">
+  <span class="demo-progress-title" id="demoProgressTitle">Intro</span>
+  <div class="demo-progress-track" aria-hidden="true"><span id="demoProgressFill"></span></div>
+  <button type="button" data-launch-platform>Launch IRIS</button>
+</div>
+<nav class="side-nav" id="sideNav" aria-label="Section navigation"></nav>
+<button class="floating-next" id="nextScene" aria-label="Go to next section">
+  <svg viewBox="0 0 64 64" aria-hidden="true">
+    <path d="M18 24 L32 40 L46 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+  </svg>
+</button>
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" aria-pressed="false">
+  <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 4.5a1 1 0 0 1 1 1V7a1 1 0 1 1-2 0V5.5a1 1 0 0 1 1-1Zm0 10a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm0 5a1 1 0 0 1 1 1V22a1 1 0 1 1-2 0v-1.5a1 1 0 0 1 1-1Zm7.5-6.5a1 1 0 0 1 1 1 1 1 0 0 1-1 1H18a1 1 0 1 1 0-2h1.5ZM7 13a1 1 0 1 1 0 2H5.5a1 1 0 1 1 0-2H7Zm9.3-5.8a1 1 0 0 1 1.4 0l1.05 1.05a1 1 0 1 1-1.4 1.4L16.3 8.6a1 1 0 0 1 0-1.4ZM7.65 16.35a1 1 0 0 1 1.4 0 1 1 0 0 1 0 1.4L8 18.8a1 1 0 1 1-1.4-1.4l1.05-1.05Zm10.1 1.4a1 1 0 0 1-1.4 0 1 1 0 0 1 0-1.4l1.05-1.05a1 1 0 0 1 1.4 1.4l-1.05 1.05ZM8 7.2A1 1 0 1 1 9.4 8.6L8.35 9.65a1 1 0 0 1-1.4-1.4L8 7.2Z" fill="currentColor"></path>
+  </svg>
+  <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M14.5 3.5a8.5 8.5 0 1 0 6 14.52A7.5 7.5 0 1 1 14.5 3.5Z" fill="currentColor"></path>
+  </svg>
+</button>
+
+<script src="iris/js/core/theme.js" defer></script>
+<script src="iris/js/slideshow/slideshow.js" defer></script>
+<script src="https://unpkg.com/three@0.149.0/build/three.min.js" async></script>
+<script src="iris/js/data/demo-data.js" defer></script>
+<script src="iris/js/core/utils.js" defer></script>
+<script src="iris/js/core/storage.js" defer></script>
+<script src="iris/js/core/state.js" defer></script>
+<script src="iris/js/core/router.js" defer></script>
+<script src="iris/js/platform/provider-dashboard.js" defer></script>
+<script src="iris/js/platform/lot-management.js" defer></script>
+<script src="iris/js/visualization/parking-3d.js" defer></script>
+<script src="iris/js/platform/camera-detection.js" defer></script>
+<script src="iris/js/platform/driver-experience.js" defer></script>
+<script src="iris/js/platform/onboarding.js" defer></script>
+<script src="iris/js/main.js" defer></script>
+</body>
+</html>

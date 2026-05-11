@@ -1,0 +1,35 @@
+/* IRIS / Sightline base styles
+   Extracted from Sightline_Product_Demo-4.html. Keep selectors stable for the local demo. */
+}
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: auto;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: 999px;
+  filter: blur(80px);
+  opacity: 0.45;
+}
+body::before {
+  top: -120px;
+  right: -80px;
+  width: 360px;
+  height: 360px;
+  background: radial-gradient(circle, var(--ambient-top) 0%, rgba(181, 126, 255, 0) 70%);
+}
+body::after {
+  left: -140px;
+  bottom: -140px;
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, var(--ambient-bottom) 0%, rgba(181, 126, 255, 0) 70%);
+}
+.stage {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
